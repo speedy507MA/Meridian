@@ -7,7 +7,7 @@ export function setCookie(name, value, days) {
         date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
         expires = "; expires=" + date.toUTCString();
     } else {
-        expires = days || '';
+        expires = '; expires=' + days || '';
     }
 
     document.cookie = name + "=" + (value || "") + expires + "; path=/";
