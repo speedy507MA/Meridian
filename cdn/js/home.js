@@ -277,7 +277,7 @@ for (const section of sections) {
     const sectionName = section.querySelector('schoolCourseTitle').textContent;
     const sectionId = section.querySelector(':scope > id').textContent;
     const sectionCode = section.querySelector('courseCode').textContent;
-    const sectionDepartment = courseTypes[sectionCode.slice(0, Number.isNaN(parseInt(sectionCode.slice(2, 3))) ? 2 : 3)] ?? ''
+    const sectionDepartment = courseTypes[sectionCode.match(/^[A-Z]+/i)?.[0] ?? ''] ?? ''
     const sectionLevel = sectionName.slice(0, 3) === 'AP ' ? 'AP' : ((sectionName.slice(-2).match(/L\d/g) || [''])[0]);
     const sectionRoom = section.querySelector('roomName').textContent;
     const sectionPeriod = periods.find(p => p.querySelector('sortOrder').textContent == section.querySelector('periodSort').textContent);
