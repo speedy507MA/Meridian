@@ -41,6 +41,25 @@ const rootUrl = 'https://md-api.bqbo.workers.dev/pearson-rest/services/PublicPor
 const rootUrlJSON = 'https://md-api.bqbo.workers.dev/pearson-rest/services/PublicPortalService?response=application/json';
 const urlRootUrlJSON = new URL(rootUrlJSON);
 const userAgent = 'PowerSchool/1793340069 CFNetwork/3896.200.52 Darwin/27.2.0';
+const courseTypes = {
+    'BU': 'Business',
+    'CS': 'Computer Science',
+    'ELL': 'English Language Learners',
+    'ET': 'Engineering',
+    'EN': 'English',
+    'SA': 'Internship',
+    'VHS': 'VHS',
+    'AD': 'Additional Learning',
+    'FCS': 'Food Science',
+    'FA': 'Fine Arts',
+    'MAC': 'Math Concepts',
+    'MA': 'Math',
+    'PE': 'PE',
+    'SC': 'Science',
+    'SS': 'Social Studies',
+    'SPE': 'Special Education',
+    'WL': 'World Language'
+}
 
 function formatXMLNS(xmlDoc) {
     return xmlDoc.replaceAll(/ xmlns=""/g, '').replaceAll(/\n/g, '').replaceAll(/\t/g, '');
@@ -258,6 +277,8 @@ for (const section of sections) {
     const sectionName = section.querySelector('schoolCourseTitle').textContent;
     const sectionId = section.querySelector(':scope > id').textContent;
     const sectionCode = section.querySelector('courseCode').textContent;
+    const sectionDepartment = courseTypes[Number.isNaN(parseInt(sectionCode.slice(2, 3))) ? 2 : 3] ?? ''
+    const sectionLevel = sectionName.slice(0, 3) === 'AP ' ? 'AP' : ((sectionName.slice(-2).match(/L\d/g) || [''])[0]);
     const sectionRoom = section.querySelector('roomName').textContent;
     const sectionPeriod = periods.find(p => p.querySelector('sortOrder').textContent == section.querySelector('periodSort').textContent);
     const sectionPeriodName = parseInt(sectionPeriod.querySelector('name').textContent);
@@ -321,12 +342,27 @@ for (const section of sections) {
     gbiLeft.className = 'gbi-left';
     const gbiLeftTop = document.createElement('div');
     gbiLeftTop.className = 'gbi-left-top';
+    const gbiLeftTopOverhang = document.createElement('div');
+    gbiLeftTopOverhang.className = 'gbi-left-top-overhang';
     const gbiPeriod = document.createElement('small');
     gbiPeriod.innerHTML = 'Period ' + sectionPeriodName + ' ';
-    gbiLeftTop.appendChild(gbiPeriod);
+    gbiLeftTopOverhang.appendChild(gbiPeriod);
     const gbiCode = document.createElement('small');
     gbiCode.innerHTML = sectionCode;
-    gbiLeftTop.appendChild(gbiCode);
+    gbiLeftTopOverhang.appendChild(gbiCode);
+    const gbiDept = document.createElement('div');
+    gbiDept.className = 'gbilt-section-banner';
+    const gbiDeptP = document.createElement('p');
+    gbiDeptP.innerHTML = sectionDepartment;
+    gbiDept.appendChild(gbiDeptP);
+    gbiLeftTopOverhang.appendChild(gbiDept);
+    const gbiLevel = document.createElement('div');
+    gbiLevel.className = 'gbilt-section-banner';
+    const gbiLevelP = document.createElement('p');
+    gbiLevelP.innerHTML = sectionLevel;
+    gbiLevel.appendChild(gbiLevelP);
+    gbiLeftTopOverhang.appendChild(gbiLevel);
+    gbiLeftTop.appendChild(gbiLeftTopOverhang);
     const gbiName = document.createElement('h4');
     gbiName.innerHTML = sectionName;
     gbiLeftTop.appendChild(gbiName);
