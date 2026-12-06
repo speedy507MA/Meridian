@@ -13,9 +13,6 @@
 body {
     background-color: var(--body-background_color);
     color: var(--body-text_color);
-}
-
-body {
     font-family: 'Noto', sans-serif;
 }
 
