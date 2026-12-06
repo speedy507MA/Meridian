@@ -245,3 +245,20 @@ for (const section of sections) {
     gbItem.appendChild(gbiRightContainer);
     document.querySelector('.gradebook-container').appendChild(gbItem);
 }
+
+document.querySelector('#logout-btn').addEventListener('mouseup', () => {
+    sendPowerSchoolRequest(((doc) => {
+        doc.getElementsByTagNameNS(soapSchema.NAMESPACES.SOAP, 'Body')[0].appendChild(soapSchema.createLogout(doc, {
+            'userSessionVO': soapSchema.createUserSessionVO(doc, {
+                'serviceTicket': '',
+                'userId': studentId,
+                'userType': 2
+            })
+        }));
+        return doc;
+    })(soapSchema.structXML(false)), rootUrl, { 'method': 'POST' }, 'urn:logout', true, false);
+    eraseCookie('studentId');
+    window.location.href = window.location.origin;
+    window.location.replace(window.location.origin);
+    throw new Error('Not logged in.');
+});

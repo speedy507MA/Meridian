@@ -178,6 +178,12 @@
     text-align: center;
 }
 
+.welcome-message-area :is(h1, p, small) {
+    margin-block-start: 0.25em;
+    margin-bottom: 0.25em;
+    line-height: 1;
+}
+
 .gb-item :is(h1, h2, h3, h4, h5, h6, small, p, span) {
     margin-top: 0;
     margin-bottom: 0;
@@ -206,6 +212,7 @@
 
 .gbi-left-top-overhang {
     display: flex;
+    white-space: nowrap;
 }
 
 .gbilt-section-banner {
@@ -219,4 +226,42 @@
 .gbilt-section-banner p {
     font-size: 0.5em;
     color: var(--dark-light);
+}
+
+.npc-logout {
+    opacity: 0;
+    transform: translateX(5vw);
+    width: 0;
+    padding: 0;
+    margin: 0;
+    font-size: 1rem;
+    overflow: hidden;
+    text-wrap: nowrap;
+    max-width: fit-content;
+    border: 1px solid gray;
+    border-radius: 0.5em;
+    transition: 0.5s;
+}
+
+.n-profile-container:hover .npc-logout {
+    margin-left: 1vw;
+    padding: 1vw;
+    opacity: 1;
+    transform: translateX(0);
+    transition: 0.5s;
+    width: 30vw;
+}
+
+.n-profile-container:hover .npc-logout:hover {
+    box-shadow: 0 0 2vh 0.25vh #002F6D;
+    color: black;
+    filter: brightness(0.8);
+    transition: 0.2s;
+}
+
+.n-profile-container:hover .npc-logout:active {
+    box-shadow: 0 0 2vh 0.25vh #002F6D;
+    color: black;
+    filter: brightness(0.5);
+    transition: 0.2s;
 }
