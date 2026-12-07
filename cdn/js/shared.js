@@ -29,8 +29,8 @@ export function eraseCookie(name) {
 }
 
 export const md5 = globalThis.md5;
-export const rootUrl = 'https://md-api.bqbo.workers.dev/pearson-rest/services/PublicPortalService';
-export const rootUrlJSON = 'https://md-api.bqbo.workers.dev/pearson-rest/services/PublicPortalService?response=application/json';
+export const rootUrl = 'https://md-api.mrdn.blue/pearson-rest/services/PublicPortalService?notabot=true';
+export const rootUrlJSON = 'https://md-api.mrdn.blue/pearson-rest/services/PublicPortalService?response=application/json?notabot=true';
 export const urlRootUrlJSON = new URL(rootUrlJSON);
 export const userAgent = 'PowerSchool/1793340069 CFNetwork/3896.200.52 Darwin/27.2.0';
 export const courseTypes = {
