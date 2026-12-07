@@ -164,3 +164,9 @@ export async function sendPowerSchoolRequest(xmlDoc, url, requestData, soapActio
     requestData.credentials = requestData.credentials || includeCredentials ? 'include' : null
     return fetch(customFetchUrl || url, requestData)
 }
+
+if (!getCookie('cookie-consent')) {
+    sendError('Cookie Consent', "In using any of Meridian's services or websites, you agree to its cookie policy. Meridian does not store cookies that are not strictly necessary.", 'Accept', () => {
+        setCookie('cookie-consent', true, 365);
+    })
+}
