@@ -171,7 +171,7 @@ small {
     margin-right: auto;
     margin-top: auto;
     margin-bottom: auto;
-    width: fit-content;
+    width: min-content;
     text-align: center;
     border-radius: 1em;
     border: 1px solid gray;
@@ -182,6 +182,7 @@ small {
 
 .fn-in h1 {
     margin-top: 0;
+    white-space: nowrap;
 }
 
 .fn-in button {
