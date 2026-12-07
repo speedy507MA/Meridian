@@ -1,0 +1,193 @@
+:root {
+    color-scheme: light dark;
+    --body-background_color: light-dark(#FFF, #444);
+    --body-text_color: light-dark(#000, #FFF);
+    --light-dark: light-dark(#FFF, #000);
+    --dark-light: light-dark(#000, #FFF);
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+body {
+    background-color: var(--body-background_color);
+    color: var(--body-text_color);
+    font-family: 'Noto', sans-serif;
+}
+
+.hide {
+    display: none;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    .whiteOnly {
+        display: initial;
+    }
+
+    .blackOnly {
+        display: none;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .whiteOnly {
+        display: none;
+    }
+
+    .blackOnly {
+        display: initial;
+    }
+}
+
+.spin {
+    animation: spin 1s infinite linear;
+}
+
+.loadWheel {
+    height: 5vh;
+    width: 5vh;
+    margin-top: 1vh;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+h1.title {
+    font-size: 3.05rem;
+    font-variation-settings: "wght" 550, "wdth" 50;
+}
+
+h1,
+.h1 {
+    font-size: 2.4375rem;
+    font-variation-settings: "wght" 550, "wdth" 50;
+}
+
+h2,
+.h2 {
+    font-size: 1.95rem;
+}
+
+h3,
+.h3 {
+    font-size: 1.5625rem;
+}
+
+h4,
+.h4 {
+    font-size: 1.25rem;
+}
+
+h5,
+.h5,
+p,
+.p {
+    font-size: 1rem;
+}
+
+h6,
+.h6,
+small {
+    font-size: 0.875rem;
+}
+
+.tvButton {
+    width: 100%;
+    font-size: 100%;
+    border: 1px solid gray;
+    border-radius: 0.5em;
+    background-color: var(--submit-color);
+    transition: 0.2s;
+}
+
+.tvButton p {
+    color: white;
+    background: var(--meridian-text-background-fallback);
+    background: var(--meridian-text-background);
+    background-clip: text;
+    transition: 0.2s;
+}
+
+.tvButton:hover {
+    transform: scale(0.95);
+    transition: 0.2s;
+    filter: brightness(0.95);
+}
+
+.tvButton:hover p {
+    color: transparent;
+    transition: 0.2s;
+    font-weight: bolder;
+}
+
+.tvButton:active {
+    transform: scale(0.9);
+    transition: 0.2s;
+    filter: brightness(0.9);
+}
+
+#meridian-ocean {
+    overflow: hidden;
+    isolation: isolate;
+    background: #D9F4F2;
+    z-index: -1;
+}
+
+.fill {
+    height: 100%;
+    width: 100%;
+    position: fixed;
+    inset: 0;
+}
+
+* {
+    transition: 0.1s ease-in-out;
+}
+
+.fill-notif {
+    z-index: 1000;
+    height: 100%;
+    width: 100%;
+    position: fixed;
+    backdrop-filter: blur(1.5rem);
+    justify-content: center;
+    align-content: center;
+    display: none;
+    inset: 0;
+}
+
+.fn-in {
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: auto;
+    margin-bottom: auto;
+    width: fit-content;
+    text-align: center;
+    border-radius: 1em;
+    border: 1px solid gray;
+    box-shadow: 0 0 25px 1px black;
+    padding: 3vw;
+    background-color: var(--body-background_color);
+}
+
+.fn-in button {
+    margin-top: 1vh;
+}
+
+.novisited:visited {
+    color: inherit;
+}
+
+#process-notif h1 {
+    margin: 0;
+}

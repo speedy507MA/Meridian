@@ -3,12 +3,23 @@
 
 <head>
     <title>Meridian &#8211; Authorize</title>
+    <script>
+        if (window.location.pathname.endsWith('/index.html')) {
+            const newPath = window.location.pathname.replace(/index\.html$/, '');
+            window.location.replace(newPath + window.location.search + window.location.hash);
+        }
+    </script>
     <link rel="stylesheet" href="/cdn/css/index.css">
     <link rel="stylesheet" href="/cdn/css/fontloader.css">
-    <script src="/cdn/js/md5.js"></script>
+    <link rel="stylesheet" href="/cdn/css/shared.css">
     <script type="module" src="/cdn/js/index.js"></script>
     <script src="/cdn/js/meridian-renderer.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Meridian">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://meridian.bqbo.workers.dev/">
+    <meta property="og:description" content="Meridian provides an alternative client to PowerSchool for WHS students.">
+    <meta name="description" content="Meridian provides an alternative client to PowerSchool for WHS students.">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -18,16 +29,16 @@
 <body>
     <div class="fill-notif">
         <div class="fn-in">
-            <span class="sh1 Noto">Title</span>
-            <br>
-            <span class="sp Noto">Description</span>
-            <button class="tvButton">Action</button>
+            <h1>Title</h1>
+            <p>Description</p>
+            <button class="tvButton">
+                <p>Action</p>
+            </button>
         </div>
     </div>
     <div class="fill-notif" id="process-notif">
         <div class="fn-in">
-            <span class="sh1 Noto">Processing</span>
-            <br>
+            <h1>Processing</h1>
             <img src="/cdn/assets/icons/loadBlack.svg" class="loadWheel spin whiteOnly">
             <img src="/cdn/assets/icons/loadWhite.svg" class="loadWheel spin blackOnly">
         </div>
@@ -35,15 +46,13 @@
     <canvas class="fill" id="meridian-ocean"></canvas>
     <div class="f-out">
         <form id="totpValidate" class="t">
-            <span class="sp Noto" id="errorBox">Notice/Error Message</span>
-            <br>
-            <span class="sh1 Noto">
-                Welcome to <span class="sh1 Noto meridian-text">Meridian</span>.
-            </span>
-            <br>
-            <span class="sp Noto">
+            <p id="errorBox">Notice/Error Message</p>
+            <h1>
+                Welcome to <span class="h1 meridian-text">Meridian</span>.
+            </h1>
+            <p>
                 Enter your PowerSchool credentials to access your account.
-            </span>
+            </p>
             <div class="tvif">
                 <div class="credential-input">
                     <input class="ci-input" id="ci-username" type="text" maxlength="15" placeholder="Username">
@@ -51,11 +60,12 @@
                 </div>
             </div>
             <div class="tvButtonField">
-                <button class="tvButton" type="submit"><span>Log in</span></button>
+                <button class="tvButton" type="submit">
+                    <p>Log in</p>
+                </button>
             </div>
-            <br>
-            <span class="sp Noto italics">Only student logins are supported right now. Parents/Guardians must use
-                the <a href="https://ps.westboroughk12.org">old portal</a>.</span>
+            <p class="italics">Only student logins are supported right now. Parents/Guardians must use
+                the <a class="novisited" href="https://ps.westboroughk12.org">old portal</a>.</p>
         </form>
     </div>
 </body>
