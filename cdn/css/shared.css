@@ -119,6 +119,10 @@ small {
     transition: 0.2s;
 }
 
+.tvButtonField button {
+    padding: unset !important;
+}
+
 .tvButton:hover {
     transform: scale(0.95);
     transition: 0.2s;
