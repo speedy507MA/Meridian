@@ -180,6 +180,10 @@ small {
     background-color: var(--body-background_color);
 }
 
+.fn-in h1 {
+    margin-top: 0;
+}
+
 .fn-in button {
     margin-top: 1vh;
 }
